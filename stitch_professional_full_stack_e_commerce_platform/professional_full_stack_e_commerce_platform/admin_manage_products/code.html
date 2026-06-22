@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShopModern | Product Management</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        /* Custom Scrollbar for the data table */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e1e3e4;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #757684;
+        }
+    </style>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#00489e",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-container": "#1e40af",
+                    "secondary-container": "#64a8fe",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#adc6ff",
+                    "on-secondary-container": "#003c70",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary-container": "#a8b8ff",
+                    "surface-container-high": "#e7e8e9",
+                    "background": "#f8f9fa",
+                    "outline": "#757684",
+                    "tertiary-fixed": "#d8e2ff",
+                    "on-primary-fixed": "#001453",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#3755c3",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed-dim": "#b8c4ff",
+                    "surface-dim": "#d9dadb",
+                    "on-secondary-fixed-variant": "#004883",
+                    "on-tertiary-fixed-variant": "#004395",
+                    "inverse-surface": "#2e3132",
+                    "surface-container": "#edeeef",
+                    "surface": "#f8f9fa",
+                    "on-secondary-fixed": "#001c39",
+                    "secondary-fixed-dim": "#a4c9ff",
+                    "primary": "#00288e",
+                    "on-surface": "#191c1d",
+                    "inverse-primary": "#b8c4ff",
+                    "outline-variant": "#c4c5d5",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#003272",
+                    "secondary-fixed": "#d4e3ff",
+                    "on-tertiary-container": "#9cbbff",
+                    "on-surface-variant": "#444653",
+                    "error-container": "#ffdad6",
+                    "secondary": "#0060ac",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#dde1ff",
+                    "on-primary-fixed-variant": "#173bab",
+                    "on-tertiary-fixed": "#001a42",
+                    "on-background": "#191c1d",
+                    "surface-container-highest": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "40px",
+                    "lg": "24px",
+                    "2xl": "48px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "max-width": "1440px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "md": "16px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen">
+<!-- SideNavBar Shell (Implementation of JSON specs) -->
+<aside class="hidden lg:flex flex-col h-screen fixed left-0 top-0 z-40 bg-inverse-surface dark:bg-surface-container-lowest w-[240px] shadow-md transition-all duration-200 ease-in-out">
+<!-- Brand Header -->
+<div class="px-lg py-xl">
+<h1 class="font-headline-md text-headline-md text-secondary-container dark:text-secondary">Admin Panel</h1>
+<p class="text-surface-variant font-label-md text-label-md mt-base opacity-70">Enterprise Manager</p>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 flex flex-col gap-xs px-base mt-md">
+<!-- Dashboard (Inactive) -->
+<a class="flex items-center gap-md text-surface-variant hover:bg-on-surface-variant/5 dark:hover:bg-surface-container-high py-md px-lg rounded transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- Products (Active) -->
+<a class="flex items-center gap-md bg-secondary-container/10 text-secondary-container border-l-4 border-secondary-container py-md px-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-md text-label-md">Products</span>
+</a>
+<!-- Orders -->
+<a class="flex items-center gap-md text-surface-variant hover:bg-on-surface-variant/5 dark:hover:bg-surface-container-high py-md px-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<!-- Users -->
+<a class="flex items-center gap-md text-surface-variant hover:bg-on-surface-variant/5 dark:hover:bg-surface-container-high py-md px-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+<!-- Categories -->
+<a class="flex items-center gap-md text-surface-variant hover:bg-on-surface-variant/5 dark:hover:bg-surface-container-high py-md px-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="font-label-md text-label-md">Categories</span>
+</a>
+</nav>
+<!-- CTA Action -->
+<div class="px-lg pb-xl">
+<button class="w-full bg-secondary-container text-on-secondary-container font-label-md text-label-md py-md rounded-xl shadow-sm hover:scale-[1.02] active:scale-95 transition-transform">
+                New Product
+            </button>
+</div>
+<!-- Footer Links -->
+<div class="border-t border-surface-variant/20 pt-md pb-lg px-base">
+<a class="flex items-center gap-md text-surface-variant hover:bg-on-surface-variant/5 py-md px-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md text-surface-variant hover:bg-on-surface-variant/5 py-md px-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-[240px] p-margin-mobile md:p-margin-desktop min-h-screen">
+<!-- Page Header -->
+<header class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Product Management</h2>
+<nav class="flex text-on-surface-variant font-label-md text-label-md mt-base">
+<span>Admin</span>
+<span class="mx-base text-outline-variant">/</span>
+<span class="text-primary font-bold">Inventory</span>
+</nav>
+</div>
+<button class="bg-primary text-on-primary px-lg py-md rounded font-label-md text-label-md flex items-center gap-sm shadow-sm hover:bg-primary-container transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Add New Product
+            </button>
+</header>
+<!-- Stats Overview (Asymmetric Layout Insight) -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-xl">
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant/30 flex items-center gap-md">
+<div class="bg-secondary/10 p-md rounded-full text-secondary">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">Total Products</p>
+<p class="text-on-surface font-title-lg text-title-lg">1,284</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant/30 flex items-center gap-md">
+<div class="bg-error/10 p-md rounded-full text-error">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">Low Stock</p>
+<p class="text-on-surface font-title-lg text-title-lg">12 Items</p>
+</div>
+</div>
+<div class="md:col-span-2 bg-primary-container text-on-primary p-lg rounded-xl shadow-md border-none flex items-center justify-between overflow-hidden relative">
+<div class="z-10">
+<p class="font-title-lg text-title-lg">Inventory Review</p>
+<p class="font-body-sm text-body-sm opacity-80 max-w-[200px]">34 product categories require seasonal stock updates this week.</p>
+</div>
+<button class="z-10 bg-surface-container-lowest/20 hover:bg-surface-container-lowest/30 backdrop-blur-sm px-md py-sm rounded-lg text-white font-label-md text-label-md">View Report</button>
+<div class="absolute right-[-20px] top-[-20px] opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+</section>
+<!-- Management Controls & Table Wrapper -->
+<section class="bg-surface-container-lowest rounded-xl shadow-md border border-outline-variant/20 overflow-hidden">
+<!-- Filter Bar -->
+<div class="p-lg border-b border-outline-variant/20 flex flex-col md:flex-row gap-md items-center justify-between">
+<div class="relative w-full md:w-[400px]">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-[48px] pr-md py-md bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-secondary-container focus:border-secondary outline-none text-body-sm font-body-sm" placeholder="Search products by name, SKU or brand..." type="text"/>
+</div>
+<div class="flex items-center gap-sm w-full md:w-auto">
+<button class="flex items-center gap-xs px-md py-md border border-outline-variant rounded-lg hover:bg-surface-container font-label-md text-label-md">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+                        Category
+                    </button>
+<button class="flex items-center gap-xs px-md py-md border border-outline-variant rounded-lg hover:bg-surface-container font-label-md text-label-md">
+<span class="material-symbols-outlined" data-icon="swap_vert">swap_vert</span>
+                        Sort by Price
+                    </button>
+<div class="h-8 w-[1px] bg-outline-variant mx-sm hidden md:block"></div>
+<button class="material-symbols-outlined p-md text-outline hover:text-primary transition-colors" data-icon="download">download</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Product</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Category</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Price</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Stock</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Product Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-cover bg-center" data-alt="A professional high-resolution studio shot of a sleek modern ergonomic desk chair in deep navy blue, set against a pristine minimalist white background with soft ambient shadows. The lighting is crisp and commercial, emphasizing the texture of the fabric and the clean metallic lines of the base." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAoVmIpwm66DS0oLttO9InMBJTOEvOTUwJw4Pw3aSIYcUFDPRc99g51Od2gbNxp0YodsnsVI87n3tFQoAWbtYNx2LdV2PBsJNnIClHHZpoT7SuQpUtMm-nxpGVxitsvKWqWCYXyWsFzu4MFhhkUiX5CQtKyFKbWATuQEgKvLeK0dmmKrjtzPOqeNTfqldlrPolrXdyaTtGmwcVAD-yP8MBBmj4f4PWndd0yGu8kMSEjzM4T4JvHBVNVCbQqmu5RlSIfZyR6vfiOgeY')"></div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">ErgoPro Series Chair</p>
+<p class="font-label-md text-label-md text-outline">SKU: FURN-0921-BL</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="bg-surface-container-high px-sm py-xs rounded-full font-label-md text-label-md text-on-surface-variant">Furniture</span>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md font-bold">$249.99</p>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md">42 Units</p>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-emerald-100 text-emerald-800 font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    In Stock
+                                </span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-sm">
+<button class="p-sm text-outline hover:text-primary hover:bg-primary/5 rounded transition-all"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-sm text-outline hover:text-error hover:bg-error/5 rounded transition-all"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Product Row 2 (Low Stock) -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-cover bg-center" data-alt="A high-performance gaming mechanical keyboard with vibrant RGB backlighting illuminating the keycaps in shades of cyan and magenta. The product is shot from a dramatic low angle on a dark carbon fiber surface, creating a high-tech and professional gaming aesthetic. Professional product photography with shallow depth of field." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBLafGgPYCya5CwT_AfEanBsuWzbhiyXTj9CQOfcurwIxJ0emWeoNiin2ISAnW6yGpoYYqi9Uwoif_g7bEL2pRZT8F4jt0jPanIuIKuKB0eYKTWV2C-iVO3z3cWVs5uBomNNPNxIMCt82U6mhcBT2yksCjqO3hocd0tN3h2VXIrWdodVvmW8L4GDnCbKYZo_sIWfw1uVEvmh93sUjLCOamkUV9pDPO4HIYYUKIq_E1Dn5_SH8xS-DOh72JmhS2cl8ST2DYouMib1_Q')"></div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">G-Shift Mechanical Keyboard</p>
+<p class="font-label-md text-label-md text-outline">SKU: TECH-8832-RG</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="bg-surface-container-high px-sm py-xs rounded-full font-label-md text-label-md text-on-surface-variant">Electronics</span>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md font-bold">$129.00</p>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md text-error font-bold">3 Units</p>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                    Low Stock
+                                </span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-sm">
+<button class="p-sm text-outline hover:text-primary hover:bg-primary/5 rounded transition-all"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-sm text-outline hover:text-error hover:bg-error/5 rounded transition-all"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Product Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-cover bg-center" data-alt="A pair of minimalist premium wireless over-ear headphones in matte slate gray. The headphones are artfully arranged on a clean oak wood surface with soft morning sunlight filtering through a window, creating organic shadows. The overall mood is sophisticated, peaceful, and focuses on high-end audio engineering design." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAprP2o-CwY_lVEN37uT2wVkMvcFyp_HA5jYtJ73-0SP2PkrHzyZxLGfi4H2wfLLcu9XprjRFX21svtsfnaWl4V-cDJnyia42EsFKg5Nxf_Vnv75alkx73kPxzsyKQ2I9ziiZ2HeDMsbnODmG9hC5FZf_R5gEAiEbG5sY8O1kvWpQFvtHvaKjftvkteQYJafRTSMXR0GIKDX-jKQJJFtQidX0how3Kcyb5V4iJk3LIp5tOLJrtR0_xulc4rS5HJ3l6J1MRkREAScVk')"></div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">SonicWave NC Headphones</p>
+<p class="font-label-md text-label-md text-outline">SKU: AUDI-4421-SL</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="bg-surface-container-high px-sm py-xs rounded-full font-label-md text-label-md text-on-surface-variant">Audio</span>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md font-bold">$349.50</p>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md">112 Units</p>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-emerald-100 text-emerald-800 font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    In Stock
+                                </span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-sm">
+<button class="p-sm text-outline hover:text-primary hover:bg-primary/5 rounded transition-all"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-sm text-outline hover:text-error hover:bg-error/5 rounded transition-all"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Product Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-cover bg-center" data-alt="A modern designer floor lamp with a slender brass body and a minimalist white globe shade. The lamp is positioned in the corner of a contemporary living room with neutral-toned walls and a large Monstera plant. Professional architectural photography style, warm evening lighting, high-end interior design aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBeaW7wayJzH0ZT973t-e9VbLCzRDYh3sAt_ObsNOSho4FQfLH4TQOz63IfgtzXT_Mp63P-Q952Tedo7f_5ubnKVf9n9-H9ihhP2NHDwXTGzGPBNTobsbC3ECXdgsUUYxQskFnZbuVEUy8ZC9UvS7UuEsVSJYyRZGedruI_S5vQqnvt_vrCmeHO5mPII-P6vcdpsIbU7GsHNkU65no5OPQSqY5VzRDZwXv5lHnrbA9DBMDC4a0ijBBSDNZX8o3j3_97NB5g_3KjNyM')"></div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Luna Brass Floor Lamp</p>
+<p class="font-label-md text-label-md text-outline">SKU: DECO-3301-BR</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="bg-surface-container-high px-sm py-xs rounded-full font-label-md text-label-md text-on-surface-variant">Home Decor</span>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md font-bold">$189.00</p>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md">18 Units</p>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-emerald-100 text-emerald-800 font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    In Stock
+                                </span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-sm">
+<button class="p-sm text-outline hover:text-primary hover:bg-primary/5 rounded transition-all"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-sm text-outline hover:text-error hover:bg-error/5 rounded transition-all"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant/20 flex flex-col md:flex-row items-center justify-between gap-md">
+<p class="font-label-md text-label-md text-on-surface-variant">Showing <span class="font-bold text-on-surface">1 - 4</span> of <span class="font-bold text-on-surface">1,284</span> items</p>
+<div class="flex items-center gap-base">
+<button class="p-sm border border-outline-variant rounded hover:bg-surface-container disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-primary font-label-md text-label-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container font-label-md text-label-md">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container font-label-md text-label-md">3</button>
+<span class="px-sm text-outline">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container font-label-md text-label-md">321</button>
+<button class="p-sm border border-outline-variant rounded hover:bg-surface-container">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Mobile Top Header (Since BottomNavBar is suppressed for transactional/admin focus as per rule, we provide a minimal mobile header) -->
+<div class="lg:hidden sticky top-0 bg-inverse-surface text-white z-50 flex items-center justify-between px-margin-mobile py-4 shadow-md">
+<h1 class="font-headline-md text-headline-md text-secondary-container">Admin Panel</h1>
+<button class="material-symbols-outlined" data-icon="menu" onclick="toggleMobileNav()">menu</button>
+</div>
+<!-- Mobile Menu Overlay (Hidden by Default) -->
+<div class="fixed inset-0 bg-inverse-surface z-[60] translate-x-full transition-transform duration-300 lg:hidden" id="mobile-nav">
+<div class="flex justify-end p-lg">
+<button class="material-symbols-outlined text-white text-3xl" data-icon="close" onclick="toggleMobileNav()">close</button>
+</div>
+<nav class="flex flex-col items-center gap-xl mt-xl">
+<a class="text-secondary-container font-headline-md text-headline-md" href="#">Dashboard</a>
+<a class="text-white font-headline-md text-headline-md border-b-2 border-secondary-container" href="#">Products</a>
+<a class="text-white font-headline-md text-headline-md" href="#">Orders</a>
+<a class="text-white font-headline-md text-headline-md" href="#">Users</a>
+<a class="text-white font-headline-md text-headline-md mt-xl" href="#">Logout</a>
+</nav>
+</div>
+<script>
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobile-nav');
+            if (nav.classList.contains('translate-x-full')) {
+                nav.classList.remove('translate-x-full');
+            } else {
+                nav.classList.add('translate-x-full');
+            }
+        }
+        
+        // Active interactions script
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

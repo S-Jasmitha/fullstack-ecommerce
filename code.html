@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            view-transition-name: active-tab;
+        }
+        /* Custom scrollbar for gallery */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#00489e",
+                      "surface-variant": "#e1e3e4",
+                      "surface-container-low": "#f3f4f5",
+                      "primary-container": "#1e40af",
+                      "secondary-container": "#64a8fe",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#adc6ff",
+                      "on-secondary-container": "#003c70",
+                      "surface-bright": "#f8f9fa",
+                      "on-primary-container": "#a8b8ff",
+                      "surface-container-high": "#e7e8e9",
+                      "background": "#f8f9fa",
+                      "outline": "#757684",
+                      "tertiary-fixed": "#d8e2ff",
+                      "on-primary-fixed": "#001453",
+                      "on-tertiary": "#ffffff",
+                      "surface-tint": "#3755c3",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#f0f1f2",
+                      "primary-fixed-dim": "#b8c4ff",
+                      "surface-dim": "#d9dadb",
+                      "on-secondary-fixed-variant": "#004883",
+                      "on-tertiary-fixed-variant": "#004395",
+                      "inverse-surface": "#2e3132",
+                      "surface-container": "#edeeef",
+                      "surface": "#f8f9fa",
+                      "on-surface": "#191c1d",
+                      "inverse-primary": "#b8c4ff",
+                      "outline-variant": "#c4c5d5",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#003272",
+                      "secondary-fixed": "#d4e3ff",
+                      "on-tertiary-container": "#9cbbff",
+                      "on-surface-variant": "#444653",
+                      "error-container": "#ffdad6",
+                      "secondary": "#0060ac",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "primary-fixed": "#dde1ff",
+                      "on-primary-fixed-variant": "#173bab",
+                      "on-tertiary-fixed": "#001a42",
+                      "on-background": "#191c1d",
+                      "surface-container-highest": "#e1e3e4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "40px",
+                      "lg": "24px",
+                      "2xl": "48px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "max-width": "1440px",
+                      "xl": "32px",
+                      "sm": "8px",
+                      "base": "4px",
+                      "md": "16px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Inter"],
+                      "title-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 w-full z-50 flex flex-col md:flex-row items-center justify-between px-margin-mobile md:px-margin-desktop py-4 max-w-max-width mx-auto bg-surface dark:bg-inverse-surface shadow-sm border-b border-outline-variant">
+<div class="flex items-center gap-xl w-full md:w-auto">
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed-dim cursor-pointer">ShopModern</span>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Categories</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Deals</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">What's New</a>
+</nav>
+</div>
+<div class="flex items-center gap-md mt-4 md:mt-0 w-full md:w-auto justify-end">
+<div class="relative flex-grow md:flex-grow-0 md:w-64 lg:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="Search premium audio..." type="text"/>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">shopping_cart</span>
+<span class="absolute top-0 right-0 w-4 h-4 bg-primary text-on-primary text-[10px] flex items-center justify-center rounded-full">2</span>
+</button>
+<img class="w-10 h-10 rounded-full border border-outline-variant" data-alt="A high-quality professional portrait of a modern tech-savvy user in a bright office environment. The image is clean, sharp, and uses soft, professional lighting to emphasize a premium corporate modern aesthetic. The background is slightly blurred with neutral gray and white tones to match the light mode design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmRIf8sLW5ovRcmdsMM5KRuXAD9nJC7dq0i11tKuTWkJQDx5fnTMSjBAIgIDyCKucM5NnGYtJV9zUJRcAgrPSv8NLYH9mx9cJkb2fJ49KXwezVXsXpvyh9UV6yttP0M5oq53fpPXJ0XaffBwdR9tiPAGe6219tILU8QhW_YQpOW8cx8e6f6Iw4pp7y6ZizSuA73PFQXdJ7bhbRr0hpdxQNVoOBeOfGVuKO0rMIkSc31y2SDyO0P6lbq6w5ZvnVxTJf1Kr49EWyzUs"/>
+</div>
+</header>
+<main class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-xl">
+<!-- Breadcrumb -->
+<nav class="flex items-center gap-sm mb-lg text-on-surface-variant">
+<a class="font-label-md text-label-md hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="font-label-md text-label-md hover:text-primary transition-colors" href="#">Audio</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Zenith Wireless ANC</span>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl">
+<!-- Gallery Section (Bento Inspired) -->
+<div class="lg:col-span-7 flex flex-col gap-md">
+<div class="aspect-square w-full rounded-xl overflow-hidden bg-surface-container shadow-sm border border-outline-variant relative group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A cinematic, high-detail product shot of Zenith Wireless ANC Headphones in a premium Matte Charcoal Black finish. The headphones are positioned elegantly against a minimal, soft-gray gradient background that reflects a high-end corporate modern aesthetic. Crisp sharp focus on the high-quality leather ear cushions and the brushed metal headband, with soft professional studio lighting." id="main-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADDoDW8DaHDLaT-mxGfH5XEh8IHkdra0m9288BCSq08dL2XasgyIJidiI5sL06Vs_KCzHwzjlR8tcv2R8E0nu5tu_3cH8b0cBoD1F4JFcX9-x_0ZXR7Bc5YIIxJ9EvtABq-NEfw-chbBZX62gH-8d58y4sUE6UTs74zRchiPsrSVCl21qPV2hSYWs4iRqlW1d3qQaLjb05U3EPOfNHXkAgst0tTKr7sYcE-MtbphejdB6gqdUCTeQIQ-NfQo3dsDlcSnczD2M_5Hc"/>
+<button class="absolute top-4 right-4 bg-surface/80 backdrop-blur-md p-3 rounded-full shadow-md text-on-surface hover:text-error transition-all active:scale-95" onclick="this.querySelector('.material-symbols-outlined').style.fontVariationSettings = this.querySelector('.material-symbols-outlined').style.fontVariationSettings.includes('FILL\' 1') ? '\'FILL\' 0' : '\'FILL\' 1'">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="grid grid-cols-4 gap-md">
+<button class="aspect-square rounded-lg border-2 border-primary overflow-hidden hover:opacity-80 transition-opacity" onclick="changeImage(0)">
+<img class="w-full h-full object-cover" data-alt="Macro close-up shot of the Zenith Wireless ANC Headphones' controls and charging port. The focus is on the precision-engineered buttons and the seamless integration of technology. The lighting is bright and clean, emphasizing the high-quality materials and professional finish in a contemporary studio setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfwFPdTo68MmDRrNXU1mQsPXPtguM5659jR5p6w3weDXsgKv-dW36GifO2squ4RNBgjllEVwsYZR6Cp6voyl5mmSgkY1CNUs3St0G5sOwsymg_z8SECdl8vocYpY8jHcqvbx6gEQdSkTO97086BG2mDOkrhTGGYx_BU60YCL9K76FbLqvLR82hLcUtqSDi6iyTy0y0z4nF6eHB1xBJ4Gl0jPsd0vC03q4-DLwOvL12YFc-Pz1doN3NO6HawipuXwx4Q42b1XwaGAc"/>
+</button>
+<button class="aspect-square rounded-lg border border-outline-variant overflow-hidden hover:opacity-80 transition-opacity" onclick="changeImage(1)">
+<img class="w-full h-full object-cover" data-alt="Side profile view of the Zenith Wireless ANC Headphones showing the sleek, ergonomic headband design. The shot highlights the premium matte finish and the refined brand logo. The setting is a minimalist, modern desk setup with clean lines and soft ambient lighting that complements the light mode UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAwHn8KtPgRM0jI6UBO0cNsrGbyMn2mMktHXf1wWIV_s6ZGTXpMWiL09M52FeusFXypk7o_ZLbKuBZgVnnx_w0J6hWKSMVz3lTVlXkxaqayHvA2VMAMrWPi3elBsxtnqej4zh8z1-BP3G81xjyIMmTQsAFBNQC3LhoYKbzodlY9Ierg_r_TvRY20xZYhxKEsfnkaF_W4GDH3VEqPImp1Jg8NZw7CPzUYq4Sx4Av0JiK0xGZ6FAKEsQpN3KzUhhOssxOcbfotIF0GM"/>
+</button>
+<button class="aspect-square rounded-lg border border-outline-variant overflow-hidden hover:opacity-80 transition-opacity" onclick="changeImage(2)">
+<img class="w-full h-full object-cover" data-alt="A lifestyle product shot of the Zenith Wireless ANC Headphones folded neatly in their premium carrying case. The case is made of a high-end textured fabric. The image uses a shallow depth of field and bright, natural indoor lighting to evoke a sense of professional mobility and luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3XFHAZ8ayo1TyqYbP1CGWPqM14vSrK_cZQ_IZjZa2wyIqPsLVnLybDsJDpPyasJmHGX_A6vWqBrH6eTY1NaKcgJ21swfQ_ZSzG6lIefATA3W7EOWCv8Sw9631mySSTMTpmhItc2JVf3cNJpH_aiByKlw8hPHDiaOCnhxYNYiFf0QqIcoaSlECatWB5jXm8t62_gDS9bUjtzSF4OO9oWToAmxdsZTs6XpXTo8pke5v5jPMGWAhjJWGEXocf00EiqJ4T3VGU98xAm4"/>
+</button>
+<div class="aspect-square rounded-lg border border-outline-variant overflow-hidden relative cursor-pointer group">
+<img class="w-full h-full object-cover brightness-50 group-hover:scale-110 transition-transform duration-500" data-alt="A dramatic lifestyle shot of a professional wearing the Zenith Wireless ANC Headphones while working in a bright, modern glass-walled office. The aesthetic is clean, high-contrast, and sophisticated, reflecting a premium corporate lifestyle. The light emphasizes the headphones as a critical tool for focus and productivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPEw9t7bTPiC6vSUqidoe3PtU-bAcih782gT92JU0jT1s9TQXy7X6Md8KXDVW8qats1w4WhHfdZrv1_YbNcIXEgba9f497-Xv0mTykdrh5Tb94MlIapF_fk7vuz_menzcP-NeLTrQg2cxelWsP_VhJSMfw3oQ1cu3Bt4i5hPeJX4O1pjsU9qRxsVX_A81q1Zs8J0HJZN8kZdPwTk39jwG35yDkDW-Lb3uu0W88gCf8kEppzxOEW0FBE_VtbcNWShqmcZ39NHu5lGI"/>
+<div class="absolute inset-0 flex items-center justify-center text-on-primary font-title-lg text-title-lg">+4</div>
+</div>
+</div>
+</div>
+<!-- Product Info Section -->
+<div class="lg:col-span-5 flex flex-col">
+<div class="mb-md">
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full font-label-md text-label-md uppercase tracking-wider">Audio</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mt-sm">Zenith Wireless ANC Headphones</h1>
+<div class="flex items-center gap-md mt-sm">
+<div class="flex items-center text-[#FFB800]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0.5;">star_half</span>
+<span class="ml-2 font-label-md text-label-md text-on-surface">4.8</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md">(856 reviews)</span>
+<div class="flex items-center gap-1 text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span class="font-label-md text-label-md">In Stock</span>
+</div>
+</div>
+</div>
+<div class="mb-lg">
+<div class="text-display-lg font-display-lg text-primary">$349.00</div>
+<p class="text-on-surface-variant font-body-md text-body-md mt-sm">Experience pure acoustic precision with active noise cancellation, 40-hour battery life, and spatial audio technology designed for the modern professional.</p>
+</div>
+<!-- Selection Options -->
+<div class="space-y-lg border-y border-outline-variant py-lg mb-lg">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-sm">SELECT COLOR: <span class="text-on-surface font-bold" id="color-name">Midnight Black</span></span>
+<div class="flex gap-md">
+<button class="w-10 h-10 rounded-full bg-[#1A1C1E] border-2 border-primary ring-2 ring-primary/20 transition-all" onclick="updateColor('Midnight Black', this)"></button>
+<button class="w-10 h-10 rounded-full bg-[#D1D4D7] border-2 border-transparent hover:border-outline transition-all" onclick="updateColor('Arctic Silver', this)"></button>
+<button class="w-10 h-10 rounded-full bg-[#344E41] border-2 border-transparent hover:border-outline transition-all" onclick="updateColor('Deep Moss', this)"></button>
+</div>
+</div>
+<div class="flex items-end gap-xl">
+<div class="flex flex-col gap-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">QUANTITY</span>
+<div class="flex items-center border border-outline-variant rounded-lg overflow-hidden w-fit">
+<button class="px-3 py-2 hover:bg-surface-container transition-colors" onclick="decrementQty()">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<input class="w-12 text-center bg-transparent border-none focus:ring-0 font-body-md" id="qty-input" min="1" type="number" value="1"/>
+<button class="px-3 py-2 hover:bg-surface-container transition-colors" onclick="incrementQty()">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<div class="flex-grow flex gap-md">
+<button class="flex-grow bg-primary text-on-primary font-title-lg text-title-lg py-3 rounded-lg hover:bg-primary/90 transition-all active:scale-95 shadow-md flex items-center justify-center gap-md">
+<span class="material-symbols-outlined">shopping_cart</span>
+                                Add to Cart
+                            </button>
+</div>
+</div>
+<button class="w-full border-2 border-primary text-primary font-title-lg text-title-lg py-3 rounded-lg hover:bg-primary/5 transition-all active:scale-95">Buy Now</button>
+</div>
+<!-- Trust Badges -->
+<div class="grid grid-cols-2 gap-md">
+<div class="flex items-center gap-sm p-sm rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold">Free Shipping</span>
+<span class="text-[10px] text-on-surface-variant">Orders over $100</span>
+</div>
+</div>
+<div class="flex items-center gap-sm p-sm rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold">2-Year Warranty</span>
+<span class="text-[10px] text-on-surface-variant">Full coverage</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tabbed Detailed Section -->
+<section class="mt-2xl">
+<div class="border-b border-outline-variant mb-xl flex gap-xl overflow-x-auto hide-scrollbar">
+<button class="pb-4 font-title-lg text-title-lg text-primary border-b-2 border-primary transition-all whitespace-nowrap" id="tab-btn-description" onclick="switchTab('description')">Description</button>
+<button class="pb-4 font-title-lg text-title-lg text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap" id="tab-btn-specifications" onclick="switchTab('specifications')">Specifications</button>
+<button class="pb-4 font-title-lg text-title-lg text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap" id="tab-btn-reviews" onclick="switchTab('reviews')">Reviews (856)</button>
+</div>
+<div class="tab-content grid grid-cols-1 md:grid-cols-2 gap-2xl" id="tab-description">
+<div class="space-y-md">
+<h3 class="font-headline-md text-headline-md">Immersive Soundscapes</h3>
+<p class="text-on-surface-variant leading-relaxed">The Zenith Wireless ANC represents the pinnacle of audio engineering. Custom-tuned 40mm drivers deliver a wide frequency range with deep, controlled bass and crystalline highs. Whether you're in a busy office or on a transcontinental flight, the advanced hybrid Noise Cancellation technology samples environmental noise 1,000 times per second to create a vacuum of silence for your focus.</p>
+<ul class="space-y-sm">
+<li class="flex items-center gap-sm"><span class="material-symbols-outlined text-primary text-[18px]">check</span> Industry-leading ANC</li>
+<li class="flex items-center gap-sm"><span class="material-symbols-outlined text-primary text-[18px]">check</span> Spatial Audio with dynamic head tracking</li>
+<li class="flex items-center gap-sm"><span class="material-symbols-outlined text-primary text-[18px]">check</span> Multipoint connection for 2 devices</li>
+</ul>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A sleek infographic-style visual showing the internal components of the Zenith Headphones. Transparent layers reveal the precision 40mm drivers, microphones for noise cancellation, and the powerful battery. The background is a clean, neutral white with subtle technical blueprints in the background, matching a high-end professional audio brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhckt8uCZj02QGfHON5uLiwC22KcwoXk-OambqRwwdI4KA7XsrtDBC2_DrqAyqAi_tHC-JbbHSQnyvi6V8wVZyfQ-tXEWAaCEqyO7zbD_ZN4hOAT1J-ETBn25Xp3GruDOpEP4ckrtbV0zyF4H1M_07gWdBkeFycubt5z2iIZ463Y5ExTX718EeyJaW7A2BXG8OKgV5DpZKDfuN9FMvKVPnO5Ea9vQXIcryrw5mQQspQUfWO0ybSaqTt5JHQI4JFXjHDEwVTATE7UU"/>
+</div>
+</div>
+<div class="tab-content hidden space-y-sm" id="tab-specifications">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex justify-between p-md bg-surface-container-low rounded">
+<span class="text-on-surface-variant font-label-md">Bluetooth Version</span>
+<span class="font-label-md font-bold">5.3 (LE Audio Ready)</span>
+</div>
+<div class="flex justify-between p-md bg-surface-container-low rounded">
+<span class="text-on-surface-variant font-label-md">Battery Life</span>
+<span class="font-label-md font-bold">40 Hours (ANC On)</span>
+</div>
+<div class="flex justify-between p-md bg-surface-container-low rounded">
+<span class="text-on-surface-variant font-label-md">Charging Port</span>
+<span class="font-label-md font-bold">USB-C (Fast Charge)</span>
+</div>
+<div class="flex justify-between p-md bg-surface-container-low rounded">
+<span class="text-on-surface-variant font-label-md">Driver Size</span>
+<span class="font-label-md font-bold">40mm Neodymium</span>
+</div>
+</div>
+</div>
+<div class="tab-content hidden" id="tab-reviews">
+<div class="flex flex-col gap-lg">
+<div class="flex items-center gap-xl p-lg bg-surface-container rounded-xl">
+<div class="text-center">
+<div class="text-[48px] font-bold text-primary">4.8</div>
+<div class="flex text-[#FFB800] justify-center">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="text-on-surface-variant font-label-md mt-2">Global Rating</div>
+</div>
+<div class="flex-grow space-y-2">
+<div class="flex items-center gap-sm">
+<span class="w-4 font-label-md">5</span>
+<div class="flex-grow h-2 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+<span class="w-10 text-right font-label-md">85%</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="w-4 font-label-md">4</span>
+<div class="flex-grow h-2 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[10%]"></div>
+</div>
+<span class="w-10 text-right font-label-md">10%</span>
+</div>
+<div class="flex items-center gap-sm text-outline">
+<span class="w-4 font-label-md">3</span>
+<div class="flex-grow h-2 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[3%]"></div>
+</div>
+<span class="w-10 text-right font-label-md">3%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Related Products Section -->
+<section class="mt-2xl border-t border-outline-variant pt-2xl">
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-md text-headline-md">Complete Your Setup</h2>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Specially curated for audiophiles</p>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-xs hover:underline">
+                    View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Related Product Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sleek minimalist wireless charging pad for headphones and mobile devices. The material is premium dark slate with a subtle orange indicator light. The shot is high-angle and professional, set on a modern executive desk with a clean light-mode studio atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu9EEqnt_8tfC-p4FRh1GLljFMLstjvFoZaUsGEhNwRoZRwrFuX0UsJi9Jej10tAxI5ZUA0N_mj68RNbAuhc7orCggffr94qGh5nWj917E8nsQ3IcE2Gk9yBj16sC6LxcsmQAM7X8AGBM3yesYvPS-YE7Z34mB6j2N7wfCF6zMTJxT5Uic-gkz264RW0b06QlY2_e4yWoU0lv69jbqATyx8lycovM87n6u1G-llQbkBfvSCrq2Qr-VLcEb8LDs4aN-J_OPvSbWnnI"/>
+<span class="absolute top-3 left-3 bg-primary text-on-primary px-2 py-0.5 rounded font-label-md text-[10px] uppercase">New</span>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Accessories</span>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-base truncate">Zenith Charging Pad</h4>
+<div class="mt-auto pt-md flex items-center justify-between">
+<span class="font-body-lg text-body-lg font-bold text-primary">$49.00</span>
+<button class="w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Related Product Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A pair of premium wireless earbuds in a compact, metallic charging case. The earbuds are presented in a bright, modern studio light-mode aesthetic, emphasizing the high-end industrial design and premium materials. The color is a sophisticated Arctic Silver." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9Q-pUL46u08vru1okBnNlMX7r7VXh-RO-78H_mr8xILtaggjAX3FkgDvggTt-k5WhBbRW4eBcLjRyGW3mXVfPnbaGF2lqgJIo8SGsmyMj6jRIMbRoeIIIC8R4jpAIsgrheRzYvr7ILIhQF3ObjEYL1c1--OSSZrHNOoAKDtNgAgNNTelJKH_Zt5Z9AWjRBG9yVt5AlqFjsBQZbgj3SFTSHVG0irx9dFSEYA_qXk7KbV1TGrfxWeLXNmbvHc8gaDYjJo-pY-Nem3s"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Audio</span>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-base truncate">Zenith Air Pro Buds</h4>
+<div class="mt-auto pt-md flex items-center justify-between">
+<span class="font-body-lg text-body-lg font-bold text-primary">$199.00</span>
+<button class="w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Related Product Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A professional headphone stand made of walnut wood and matte black aluminum. The stand is showcased in a high-key, modern office setting with neutral colors. The image highlights craftsmanship and structural stability, following a professional corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuHKxWRIy1-kJfJvC9FdjK2VA5zxssC7THFW5S8w9geXGI7TGqbOFUkZ2Ng9KwbmlMLDqM43jVfgsOMU2jdSSxo995ARyPL2W4tR-VQA2uU31Ifz7i0Mvz6282cLY8FhK4Cxa6Cdc8qAq_x249cu4G6iR3ocvnf0a6FCVKYLHZccO0NIIbb-6LfgWlagGEsjQNzf_XLkqrLtgo7Bmqb165gBKqrHId-Zk6LrGzqTNLdzXPGGg9KXMmzB_Wl6aZRWYLKO_WAW7AxQI"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Accessories</span>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-base truncate">Universal Audio Stand</h4>
+<div class="mt-auto pt-md flex items-center justify-between">
+<span class="font-body-lg text-body-lg font-bold text-primary">$79.00</span>
+<button class="w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Related Product Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-performance Bluetooth speaker with a fabric grill and integrated touch controls on top. The product is shown in a modern living room setting with soft morning light, creating a bright and airy atmosphere. The focus is on the speaker's refined aesthetic and build quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-q9RhqsHQrdM3LvQUWwNtorXlfiUM_FSrqw4SB5LQGyFWh4M4yfGyFnnSqScOlYOCmQbMT8jDadHh6HzUgEA7kw_9L-DsGBoN5Y-5cpXS6HuWdaRP6M2TmF7UVgMsp2P5gIz8ItYgi_rfPEeu-18Hg6TPMV4ua9iycQyqh62OxjncG5f3A_NemOoPDWa0ae7sX9pD0RZZwpGca_n1SEkctspd7StMu0pcWQvk07UklB3yoCH8mfrQZEaOmE7hH57IKaRp4kuPruI"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Audio</span>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-base truncate">Zenith Home Speaker</h4>
+<div class="mt-auto pt-md flex items-center justify-between">
+<span class="font-body-lg text-body-lg font-bold text-primary">$299.00</span>
+<button class="w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-2xl px-margin-mobile md:px-margin-desktop bg-surface-container-highest dark:bg-surface-container-lowest border-t border-outline-variant">
+<div class="max-w-max-width mx-auto grid grid-cols-2 md:grid-cols-4 gap-lg">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface mb-md block">ShopModern</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Elevating your digital lifestyle with curated premium electronics and audio gear.</p>
+</div>
+<div>
+<h5 class="font-title-lg text-title-lg text-on-surface mb-md">Quick Links</h5>
+<nav class="flex flex-col gap-sm">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">About Us</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Contact</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Privacy Policy</a>
+</nav>
+</div>
+<div>
+<h5 class="font-title-lg text-title-lg text-on-surface mb-md">Support</h5>
+<nav class="flex flex-col gap-sm">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">FAQ</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Shipping</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Terms of Service</a>
+</nav>
+</div>
+<div>
+<h5 class="font-title-lg text-title-lg text-on-surface mb-md">Newsletter</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Subscribe for the latest drops and deals.</p>
+<div class="flex border border-outline rounded-lg overflow-hidden">
+<input class="flex-grow bg-transparent px-3 py-2 text-sm outline-none" placeholder="Email" type="email"/>
+<button class="bg-primary text-on-primary px-4 py-2 text-sm">Join</button>
+</div>
+</div>
+</div>
+<div class="max-w-max-width mx-auto mt-2xl pt-lg border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2024 ShopModern Inc. All rights reserved.</span>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">brand_awareness</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">share</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">hub</span>
+</div>
+</div>
+</footer>
+<script>
+        function updateColor(name, el) {
+            document.getElementById('color-name').innerText = name;
+            // Clear other active states
+            const buttons = el.parentElement.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.classList.remove('border-primary', 'ring-2', 'ring-primary/20');
+                btn.classList.add('border-transparent');
+            });
+            // Set active
+            el.classList.remove('border-transparent');
+            el.classList.add('border-primary', 'ring-2', 'ring-primary/20');
+        }
+
+        function incrementQty() {
+            const input = document.getElementById('qty-input');
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decrementQty() {
+            const input = document.getElementById('qty-input');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            // Show target tab
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            
+            // Update button styles
+            const buttons = ['description', 'specifications', 'reviews'];
+            buttons.forEach(btn => {
+                const el = document.getElementById('tab-btn-' + btn);
+                if (btn === tabId) {
+                    el.classList.add('text-primary', 'border-primary', 'border-b-2');
+                    el.classList.remove('text-on-surface-variant');
+                } else {
+                    el.classList.remove('text-primary', 'border-primary', 'border-b-2');
+                    el.classList.add('text-on-surface-variant');
+                }
+            });
+        }
+
+        function changeImage(index) {
+            // In a real app, we'd swap sources. For placeholders, we'll just simulate a flicker.
+            const mainImg = document.getElementById('main-image');
+            mainImg.classList.add('opacity-50');
+            setTimeout(() => {
+                mainImg.classList.remove('opacity-50');
+            }, 200);
+        }
+    </script>
+</body></html>

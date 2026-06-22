@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Secure Checkout | ShopModern</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#00489e",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-container": "#1e40af",
+                        "secondary-container": "#64a8fe",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "on-secondary-container": "#003c70",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary-container": "#a8b8ff",
+                        "surface-container-high": "#e7e8e9",
+                        "background": "#f8f9fa",
+                        "outline": "#757684",
+                        "tertiary-fixed": "#d8e2ff",
+                        "on-primary-fixed": "#001453",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#3755c3",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-fixed-dim": "#b8c4ff",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed-variant": "#004883",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "inverse-surface": "#2e3132",
+                        "surface-container": "#edeeef",
+                        "surface": "#f8f9fa",
+                        "on-secondary-fixed": "#001c39",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "primary": "#00288e",
+                        "on-surface": "#191c1d",
+                        "inverse-primary": "#b8c4ff",
+                        "outline-variant": "#c4c5d5",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#003272",
+                        "secondary-fixed": "#d4e3ff",
+                        "on-tertiary-container": "#9cbbff",
+                        "on-surface-variant": "#444653",
+                        "error-container": "#ffdad6",
+                        "secondary": "#0060ac",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#dde1ff",
+                        "on-primary-fixed-variant": "#173bab",
+                        "on-tertiary-fixed": "#001a42",
+                        "on-background": "#191c1d",
+                        "surface-container-highest": "#e1e3e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "lg": "24px",
+                        "2xl": "48px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "max-width": "1440px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "md": "16px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .step-active { color: #00288e; font-weight: 600; }
+        .step-inactive { color: #757684; }
+        .form-input-focus:focus { outline: none; border-color: #00288e; ring: 2px; ring-color: #64a8fe; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 w-full z-50 flex flex-col md:flex-row items-center justify-between px-margin-mobile md:px-margin-desktop py-4 max-w-max-width mx-auto bg-surface shadow-sm border-b border-outline-variant">
+<div class="font-headline-lg text-headline-lg font-bold text-primary">ShopModern</div>
+<div class="hidden md:flex items-center gap-xl">
+<span class="flex items-center gap-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">lock</span>
+                SECURE CHECKOUT
+            </span>
+</div>
+<div class="flex items-center gap-lg">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">favorite</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">shopping_cart</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a user with a clean, minimalist background, captured in soft, high-key studio lighting that aligns with a premium corporate aesthetic. The user has a friendly yet professional expression, reflecting the high-trust and reliability of an enterprise-level shop dashboard user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5Y51ewdPHHAYUFXKNtjrRiN29Vkv7-fUsWa3im8lpViOtKzlAwuCi9pDFAVa370fJoJpzrJjC0cEHpjx60wd5F9AQhBrT2z8fE5whFgxf09TspOEjFs2XbLfVBIMUK2PkxhoF_V_uX94-lH_Nuu27YSCjChptOd8oMLpBaPGZn8-5e5AlA_CasoNVmmr73h48qIC6-YbMH55sjhu0uRdc90he1JJIiF-QaDoHrPZLkaBzgiKHWjVMW5qLrQi0Ab1N12zqJH37zFs"/>
+</div>
+</div>
+</header>
+<main class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-xl">
+<!-- Steps Indicator -->
+<nav class="flex items-center justify-center mb-2xl">
+<ol class="flex items-center w-full max-w-3xl">
+<li class="flex w-full items-center text-primary font-label-md text-label-md">
+<span class="flex items-center justify-center w-8 h-8 bg-primary text-white rounded-full mr-2 shrink-0">1</span>
+<span class="hidden sm:inline">Cart</span>
+<div class="w-full bg-primary h-0.5 mx-4"></div>
+</li>
+<li class="flex w-full items-center text-primary font-label-md text-label-md">
+<span class="flex items-center justify-center w-8 h-8 bg-primary text-white rounded-full mr-2 shrink-0">2</span>
+<span class="hidden sm:inline">Shipping</span>
+<div class="w-full bg-outline-variant h-0.5 mx-4"></div>
+</li>
+<li class="flex w-full items-center text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center justify-center w-8 h-8 bg-surface-container-high text-on-surface-variant rounded-full mr-2 shrink-0">3</span>
+<span class="hidden sm:inline">Payment</span>
+<div class="w-full bg-outline-variant h-0.5 mx-4"></div>
+</li>
+<li class="flex items-center text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center justify-center w-8 h-8 bg-surface-container-high text-on-surface-variant rounded-full mr-2 shrink-0">4</span>
+<span class="hidden sm:inline">Confirmation</span>
+</li>
+</ol>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Checkout Forms -->
+<div class="lg:col-span-7 space-y-xl">
+<!-- Shipping Address Section -->
+<section class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Shipping Address</h2>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="md:col-span-1">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">First Name</label>
+<input class="w-full p-md border border-outline-variant rounded bg-surface hover:border-primary focus:border-primary focus:ring-1 focus:ring-primary transition-all font-body-md text-body-md" placeholder="John" type="text"/>
+</div>
+<div class="md:col-span-1">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Last Name</label>
+<input class="w-full p-md border border-outline-variant rounded bg-surface hover:border-primary focus:border-primary focus:ring-1 focus:ring-primary transition-all font-body-md text-body-md" placeholder="Doe" type="text"/>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Address</label>
+<input class="w-full p-md border border-outline-variant rounded bg-surface hover:border-primary focus:border-primary focus:ring-1 focus:ring-primary transition-all font-body-md text-body-md" placeholder="123 Corporate Way" type="text"/>
+</div>
+<div class="md:col-span-1">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">City</label>
+<input class="w-full p-md border border-outline-variant rounded bg-surface hover:border-primary focus:border-primary focus:ring-1 focus:ring-primary transition-all font-body-md text-body-md" placeholder="New York" type="text"/>
+</div>
+<div class="md:col-span-1 grid grid-cols-2 gap-sm">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">State</label>
+<select class="w-full p-md border border-outline-variant rounded bg-surface hover:border-primary focus:border-primary focus:ring-1 focus:ring-primary transition-all font-body-md text-body-md">
+<option>NY</option>
+<option>CA</option>
+<option>TX</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">ZIP</label>
+<input class="w-full p-md border border-outline-variant rounded bg-surface hover:border-primary focus:border-primary focus:ring-1 focus:ring-primary transition-all font-body-md text-body-md" placeholder="10001" type="text"/>
+</div>
+</div>
+</form>
+</section>
+<!-- Shipping Method Section -->
+<section class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-primary">speed</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Shipping Method</h2>
+</div>
+<div class="space-y-md">
+<label class="flex items-center justify-between p-md border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-md">
+<input checked="" class="w-5 h-5 text-primary border-outline-variant focus:ring-primary" name="shipping" type="radio"/>
+<div>
+<p class="font-title-md text-on-surface font-bold">Standard Delivery</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3-5 Business Days</p>
+</div>
+</div>
+<span class="font-title-md text-on-surface font-bold">Free</span>
+</label>
+<label class="flex items-center justify-between p-md border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-md">
+<input class="w-5 h-5 text-primary border-outline-variant focus:ring-primary" name="shipping" type="radio"/>
+<div>
+<p class="font-title-md text-on-surface font-bold">Express Delivery</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1-2 Business Days</p>
+</div>
+</div>
+<span class="font-title-md text-on-surface font-bold">$14.99</span>
+</label>
+</div>
+</section>
+<!-- Payment Method Section -->
+<section class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-primary">payments</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Payment Method</h2>
+</div>
+<div class="grid grid-cols-2 gap-md mb-lg">
+<button class="flex items-center justify-center gap-sm p-md border-2 border-primary bg-primary/5 rounded-lg text-primary font-bold transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">credit_card</span>
+                            Credit Card
+                        </button>
+<button class="flex items-center justify-center gap-sm p-md border border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+                            PayPal
+                        </button>
+</div>
+<div class="space-y-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Cardholder Name</label>
+<input class="w-full p-md border border-outline-variant rounded bg-surface hover:border-primary focus:border-primary transition-all font-body-md text-body-md" placeholder="John Doe" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Card Number</label>
+<div class="relative">
+<input class="w-full p-md border border-outline-variant rounded bg-surface hover:border-primary focus:border-primary transition-all font-body-md text-body-md" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">credit_card</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Expiry Date</label>
+<input class="w-full p-md border border-outline-variant rounded bg-surface hover:border-primary focus:border-primary transition-all font-body-md text-body-md" placeholder="MM/YY" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">CVV</label>
+<input class="w-full p-md border border-outline-variant rounded bg-surface hover:border-primary focus:border-primary transition-all font-body-md text-body-md" placeholder="123" type="text"/>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Summary -->
+<aside class="lg:col-span-5">
+<div class="sticky top-24 space-y-xl">
+<section class="bg-surface-container p-lg rounded-xl shadow-sm border border-outline-variant">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-lg">Order Summary</h2>
+<!-- Cart Items -->
+<div class="space-y-md mb-xl max-h-80 overflow-y-auto pr-2">
+<div class="flex gap-md">
+<div class="w-20 h-20 rounded bg-white border border-outline-variant overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A premium, sleek wireless noise-canceling headphone in charcoal gray, isolated on a clean, light-mode studio background. The design is modern and high-tech, showcasing high-quality leather ear pads and a brushed metallic finish, reflecting a high-end consumer electronics aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSMfz6aDGOfsp5ewholz-Z0BeyHfp3klpj4hoka6ZEeB17XE5vXNgm2GWWTJvuWFJgdaNBSOSWBRBssGoJXx7r3fi4oN2FrPDN2EWtMCUq62utJGM6c3mR-E7GeRaiFBZmxbQEaA4liqK3YXpvJA2gpSGguXIdvgWurMEePFHTCjBrL4VLg1bpaAks8mLd7f2D9EL3yCFkW35IYfr2E5yHEdJwMMtBmJYOsxqJym1RDAiRBtXUqZ2-6fTyFFTMtgO2sUhSEFlqPTI"/>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">AudioTech</p>
+<p class="font-body-md text-body-md font-bold text-on-surface">Pro Wireless Headphones</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Qty: 1</p>
+<p class="font-body-md text-body-md font-bold text-primary mt-xs">$299.00</p>
+</div>
+</div>
+<div class="flex gap-md pt-md border-t border-outline-variant">
+<div class="w-20 h-20 rounded bg-white border border-outline-variant overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A minimalist, smart workstation mechanical keyboard with white keycaps and a silver aluminum frame. The image is bright and clean with soft shadows, highlighting the sleek, professional design intended for high-productivity enterprise environments. High-quality professional product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXPDr1ZsOwp2GTeip8QRqzZq4sZ5vGyPWs12pcYBN-CnSL08ilHayWm942dFP_q5YmhXmefklpYf3NQKsYjSFr-nbvzVkp5JATBUnx657VjH_LX3EgnHzhEgURQldWtg6SD0kXPEg1xE2FpwQmJUK8shPEoFBhNaQFWy7U4aP02Ey6t3Qa8iQZEoy6JYNTMa7tvr_9qJD_Tr2Y_2zgt83Dg1-14WlGZ5M1tZLw065klbjizOrgvUNqvz3QV_-2fQOSuF5Zf2ihZzY"/>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">KeySync</p>
+<p class="font-body-md text-body-md font-bold text-on-surface">Precision Mechanical Keyboard</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Qty: 1</p>
+<p class="font-body-md text-body-md font-bold text-primary mt-xs">$149.00</p>
+</div>
+</div>
+</div>
+<!-- Price Calculations -->
+<div class="space-y-sm pt-lg border-t border-outline-variant">
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Subtotal</span>
+<span>$448.00</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Shipping</span>
+<span class="text-emerald-600 font-bold">Free</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Estimated Tax</span>
+<span>$35.84</span>
+</div>
+<div class="flex justify-between pt-md mt-md border-t-2 border-outline-variant font-headline-md text-headline-md text-on-surface">
+<span>Total</span>
+<span class="text-primary">$483.84</span>
+</div>
+</div>
+<button class="w-full mt-xl py-lg bg-primary text-white rounded-lg font-bold text-body-lg hover:bg-primary-container active:scale-95 transition-all shadow-md flex items-center justify-center gap-md">
+                            Place Your Order
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-lg">
+                            By placing your order, you agree to ShopModern's 
+                            <a class="text-primary hover:underline" href="#">Terms of Service</a>.
+                        </p>
+</section>
+<!-- Trust Badges -->
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant flex flex-col items-center gap-md">
+<div class="flex gap-lg opacity-60">
+<span class="material-symbols-outlined text-4xl" title="Secure Payment">verified_user</span>
+<span class="material-symbols-outlined text-4xl" title="Fast Shipping">local_shipping</span>
+<span class="material-symbols-outlined text-4xl" title="24/7 Support">support_agent</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant text-center flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">shield</span>
+                            Encrypted &amp; Secure 256-bit SSL Connection
+                        </p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-2xl px-margin-mobile md:px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-lg max-w-max-width mx-auto bg-surface-container-highest border-t border-outline-variant">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-md">ShopModern</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Elevating your lifestyle with premium products and seamless experiences.</p>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-title-md text-title-md text-on-surface mb-xs">Shop</h4>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline" href="#">Categories</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline" href="#">Deals</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline" href="#">What's New</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-title-md text-title-md text-on-surface mb-xs">Support</h4>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline" href="#">Contact Us</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline" href="#">Shipping Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline" href="#">Returns &amp; Refunds</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-title-md text-title-md text-on-surface mb-xs">Legal</h4>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline" href="#">Terms of Service</a>
+<span class="mt-md font-label-md text-label-md text-on-surface-variant">© 2024 ShopModern Inc.</span>
+</div>
+</footer>
+<script>
+        // Micro-interaction for payment method selection
+        const paymentButtons = document.querySelectorAll('section:nth-of-type(3) button');
+        paymentButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                paymentButtons.forEach(b => {
+                    b.classList.remove('border-2', 'border-primary', 'bg-primary/5', 'text-primary');
+                    b.classList.add('border', 'border-outline-variant', 'text-on-surface-variant');
+                });
+                btn.classList.remove('border', 'border-outline-variant', 'text-on-surface-variant');
+                btn.classList.add('border-2', 'border-primary', 'bg-primary/5', 'text-primary');
+            });
+        });
+
+        // Form focus effect
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label')?.classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label')?.classList.remove('text-primary');
+            });
+        });
+    </script>
+</body></html>

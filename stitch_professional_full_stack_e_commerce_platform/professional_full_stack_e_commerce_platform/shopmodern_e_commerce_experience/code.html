@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShopModern | Premium Retail Experience</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#00489e",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-container": "#1e40af",
+                    "secondary-container": "#64a8fe",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#adc6ff",
+                    "on-secondary-container": "#003c70",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary-container": "#a8b8ff",
+                    "surface-container-high": "#e7e8e9",
+                    "background": "#f8f9fa",
+                    "outline": "#757684",
+                    "tertiary-fixed": "#d8e2ff",
+                    "on-primary-fixed": "#001453",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#3755c3",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed-dim": "#b8c4ff",
+                    "surface-dim": "#d9dadb",
+                    "on-secondary-fixed-variant": "#004883",
+                    "on-tertiary-fixed-variant": "#004395",
+                    "inverse-surface": "#2e3132",
+                    "surface-container": "#edeeef",
+                    "surface": "#f8f9fa",
+                    "on-secondary-fixed": "#001c39",
+                    "secondary-fixed-dim": "#a4c9ff",
+                    "primary": "#00288e",
+                    "on-surface": "#191c1d",
+                    "inverse-primary": "#b8c4ff",
+                    "outline-variant": "#c4c5d5",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#003272",
+                    "secondary-fixed": "#d4e3ff",
+                    "on-tertiary-container": "#9cbbff",
+                    "on-surface-variant": "#444653",
+                    "error-container": "#ffdad6",
+                    "secondary": "#0060ac",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#dde1ff",
+                    "on-primary-fixed-variant": "#173bab",
+                    "on-tertiary-fixed": "#001a42",
+                    "on-background": "#191c1d",
+                    "surface-container-highest": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "40px",
+                    "lg": "24px",
+                    "2xl": "48px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "max-width": "1440px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "md": "16px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .product-card:hover .product-action {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .glass-header {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .bento-item {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 flex flex-col md:flex-row items-center justify-between px-margin-mobile md:px-margin-desktop py-4 max-w-max-width mx-auto bg-surface dark:bg-inverse-surface shadow-sm border-b border-outline-variant glass-header">
+<div class="flex items-center gap-xl w-full justify-between md:justify-start">
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed-dim">ShopModern</span>
+<nav class="hidden md:flex items-center gap-lg">
+<!-- Navigation Logic: Home active implicitly -->
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 transition-colors" href="#">Categories</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Deals</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">What's New</a>
+</nav>
+</div>
+<div class="flex items-center gap-md mt-4 md:mt-0 w-full md:w-auto">
+<div class="relative flex-grow md:flex-grow-0">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full md:w-[320px] bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-2 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Search products..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">shopping_cart</span>
+<span class="absolute top-1 right-1 bg-primary text-on-primary text-[10px] font-bold px-1 rounded-full">3</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2 cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Close-up professional headshot of a smiling customer with a modern aesthetic, soft studio lighting, high resolution photography with a blurred neutral grey background for high contrast. Focus on clarity and professional skin tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfKnOQrOI4ArfAgQjf2Ds9TZxLptgR3ZXHYzkJoypT0dMUbXnIDpV9AXAsHYWsLdXyZcm0R5-Y209qa3FXnxqt1Mxv6DxpTM0H2Q9BvvFQ8DvSj1Upg0EbAoL4ayxKcN7DD4JBpqowL0YRbq-XSt9iA2VHRid6vt78il6_makq4lQ2-Qm8vVQidXpamVWHnUKMQNzR4orJwPyPGjQ16-dj9AjBDvhFuuqTFRW9Gd9e-NIoW4i_fshwEDJ-Tok0SbKVwcCTqReqjLA"/>
+</div>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[600px] overflow-hidden bg-primary overflow-hidden">
+
+<div class="relative z-10 h-full max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop flex flex-col justify-center items-start text-on-primary">
+<div class="max-w-2xl">
+<span class="font-label-md text-label-md bg-white/10 backdrop-blur-md px-3 py-1 rounded-full mb-lg inline-block border border-white/20">LIMITED EDITION RELEASE</span>
+<h1 class="font-display-lg text-display-lg md:text-6xl font-bold mb-md leading-tight">Define Your Modern Lifestyle</h1>
+<p class="font-body-lg text-body-lg text-on-primary/80 mb-xl max-w-lg">Discover our curated collection of new arrivals, designed for those who value minimalist aesthetics and uncompromising quality.</p>
+<div class="flex flex-wrap gap-md">
+<button class="bg-white text-primary px-xl py-md rounded-lg font-title-lg text-title-lg hover:bg-secondary-fixed transition-all active:scale-95">Shop New Arrivals</button>
+<button class="bg-transparent border-2 border-white/30 text-white px-xl py-md rounded-lg font-title-lg text-title-lg hover:bg-white/10 transition-all active:scale-95">View Collections</button>
+</div>
+</div>
+</div>
+<div class="absolute right-0 bottom-0 top-0 w-1/2 hidden lg:block">
+<div class="h-full w-full relative">
+<img class="w-full h-full object-cover" data-alt="High-end lifestyle product photography featuring a group of minimalist tech accessories and fashion pieces like a sleek smartwatch, premium wireless earbuds, and a leather tote bag arranged artistically on a white marble surface. Bright natural light, sharp shadows, and a sophisticated light-mode color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTjQVYrMFwAtXteqxzd0iqNUxCsbt2xTM5rOR6F3pE1_v-aNCWCMSdPcJq_DmfSc5LzmF4qgHcdfzd3LUjJokhw-dvo5SaMaWIxQgaoALJ8-yTV_o8Qjw4m0LY0XUMIR3CkDxSbne_KRALNI8gU8V1iLQwe0gdDO7MBDTzH5YvV_LJwqTfWXmdHwE6Fz7P1HZnv9rHKN2APKfyfvi_yhOAW9u5DkuorM4ot9I70Dfvys5iVOtuLERIj1WQ2mFGsT2werfev5LOUqM"/>
+<div class="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-primary"></div>
+</div>
+</div>
+</section>
+<!-- Featured Categories (Bento Grid) -->
+<section class="py-2xl max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Explore Categories</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Curated selections for every facet of modern living.</p>
+</div>
+<a class="text-primary font-label-md text-label-md flex items-center gap-1 hover:underline" href="#">View All <span class="material-symbols-outlined !text-sm">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-lg h-[600px]">
+<!-- Electronics -->
+<div class="bento-item md:col-span-2 md:row-span-2 rounded-xl overflow-hidden relative group cursor-pointer bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Hyper-realistic close-up of a premium brushed-metal laptop and designer headphones resting on a minimalist oak desk. Soft morning sunlight streaming in, casting long shadows. Clean, corporate modern aesthetic with focus on textures and premium materials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp_RhmB4EABQzWeyI3qvDIaiCQyyqkfZRx_Xsbhu3r_3TfwWY63U-53R5VsdP3FJ45rCn9XxxwhkoNKuPuFFQdGeG7NDck8eVkueH-vK7anu5tkk4EFyRTEchWNwFoH4-5VBT2Mbs8-YAUX6OjktilAtoYbZU1tljc0h7a4sl8R-rk3nrdv4OPalWdWMj303UEvLXK1QdknaqxuvyX7TVEY3OJZbp5RDqTXpAUK_S73X5DFWoRRw3weD2q3-igvIw266QCgsrsctk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-lg flex flex-col justify-end">
+<span class="text-white/80 font-label-md text-label-md">120+ Products</span>
+<h3 class="text-white font-headline-md text-headline-md">Electronics</h3>
+</div>
+</div>
+<!-- Fashion -->
+<div class="bento-item md:col-span-2 md:row-span-1 rounded-xl overflow-hidden relative group cursor-pointer bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Stylish fashion editorial featuring sustainable beige and slate gray apparel hanging on a minimalist metal rack against a white gallery wall. Soft diffused lighting, high-end editorial photography, minimal color palette of blues and neutrals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8522rAO1KZ6xQboOLA_l296_Nn181N54VWPHliwCdS2469O_m6HY1V0_d4pJp2eB483TA1zmNs-zfbNuS7BNwOxrC3AUeak5PsTfK1G7gdn5nyhzOs9l_VT3-6NxRTVsm9VrHm8lPRCG4KucWaEKXkh3o1DBF5AkQelrU98sET8FlB91PYRWvWwJ_olO-xmAf_pWz831cZiVGiwJzmOOgx0RXRlPY5-IK5LM37AbKjPOimOglyGuaTCV0i3qfrFCZsXYOsKA1RBg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-lg flex flex-col justify-end">
+<span class="text-white/80 font-label-md text-label-md">80+ Products</span>
+<h3 class="text-white font-headline-md text-headline-md">Fashion</h3>
+</div>
+</div>
+<!-- Home -->
+<div class="bento-item md:col-span-1 md:row-span-1 rounded-xl overflow-hidden relative group cursor-pointer bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Architectural interior shot of a modern living room featuring a sculptural blue velvet armchair and a designer lamp. Minimalist decor, bright airy space, focusing on sophisticated home design and elite comfort." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5HHvfJBrQG3JXMbk-yCGZ5woIkwFUXPwGGiszyf7sm2QX6WedaDqj_9ZjN1E5HC08FAFxAPcB60-uRqTdoTSa2WNfNgtBSeN2cyzckoZeipA56NLMuBT-g1hj0uOehEWNnvREH7NV0M4wQkcY4dSU9HhPPcdbVSClu8m0jqLA-kC81f_sLHijCxzI8jFA107KuijbI_tIQqovyXlSkgDOvEfRnPXQNz_WAgh0RgNn3WHTxNT_stg_P_fUnngcOu5Zjso_LCyn_oM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-lg flex flex-col justify-end">
+<h3 class="text-white font-title-lg text-title-lg">Home</h3>
+</div>
+</div>
+<!-- Beauty -->
+<div class="bento-item md:col-span-1 md:row-span-1 rounded-xl overflow-hidden relative group cursor-pointer bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Elegant close-up of premium skincare bottles with glass droppers arranged on a wet stone surface. Soft blue lighting, clean cosmetic branding, focusing on luxury, purity, and organic materials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVgXIF2raPalgwwFpfdt71ZcAqKD7V9_O_oqOctioYspjstdRQzf2McflrjnCr_81qVhfT5I3xcGzH3EAHbgpVDk4Gc99YG0eDGd0quxrUcwLKtbXnZqVMEPqAXeoi0icpRPgHsU6euOSDZbQBguOWpml4ZDqxcBOPpYxBr9n0f4f9NLPAxK0TBiu3qJNBzgUJ-QOiNqIJMa3vOupby1C5p0VgiVZuaE7eazTreZAqIzkQItUhe9NYSfaQq0zLOorQAVyH6x2uPmg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-lg flex flex-col justify-end">
+<h3 class="text-white font-title-lg text-title-lg">Beauty</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Best Sellers Product Grid -->
+<section class="bg-surface-container-low py-2xl">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="mb-xl text-center">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Best Sellers</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Our most-loved products across all categories, chosen by the ShopModern community.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+<!-- Product Card 1 -->
+<div class="product-card group bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A sleek minimalist silver smartphone with a triple-lens camera system on the back, lying on a white reflective surface. Crisp studio lighting, high resolution, professional product commercial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOV_TGnM_02PjJ3Z5HZf3yb7wnFAjj042KrN7HBynk4CFTpF3-DA-13wlX2tYAGsrXADAJDhVR-zsMQqFUK0PBjh8t0AzhoqfcKk8IkyjCJmQHG8xtsXm5mKYAz6eRQCWKvrLqo_-xY_peWnSBOysru0o4-y_j0Wfa6j_FPDYxHfG5YPWmhNBNKKYWASv0hMt921kXM1nbz3u5LNV7ZAqTACEOOjFTSG_qwU7pavH0h5F-QgxuTVJfigyTz7Z12EzsRUK-g4VJG4k"/>
+<div class="absolute top-3 left-3 bg-primary text-on-primary px-2 py-1 rounded font-label-md text-label-md">Bestseller</div>
+<div class="product-action absolute bottom-4 left-0 right-0 px-4 translate-y-full opacity-0 transition-all duration-300">
+<button class="w-full bg-primary text-on-primary py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined !text-sm">shopping_bag</span> Add to Cart
+                                </button>
+</div>
+</div>
+<div class="p-md">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Electronics</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-xs mt-1">ModernEdge Pro Smartphone</h3>
+<div class="flex items-center gap-1 mb-2">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(124)</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary">$999.00</span>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="product-card group bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Pair of pristine white modern high-performance running sneakers against a soft blue studio background. Professional footwear photography, emphasizing high-tech mesh materials and ergonomic design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn0-mU-nSIrlxyBOAD083E6aK8sB5S2yzPw8pOf4fwS53ZOtveKtC5lWgUaCupULV3uqq5DCyn5TMVL0DJxYKaYp4jYzmsN8kOA_3PiueA9Zn5BIrdhORV5Y6Dywd5aKuoKKCRIUEypNyllgpUB4iOWveGf-O9N5jVplID1ahm8yWa4mMGih-h5Np0H3Es6uGMtCTDfMI7JTtCdb1_EFJH5Ua9Wi9k4jFwmLpJrkZhqgoL73zE-yMtKB_j1m37RgM7BCPgBdRsurY"/>
+<div class="product-action absolute bottom-4 left-0 right-0 px-4 translate-y-full opacity-0 transition-all duration-300">
+<button class="w-full bg-primary text-on-primary py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined !text-sm">shopping_bag</span> Add to Cart
+                                </button>
+</div>
+</div>
+<div class="p-md">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Fashion</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-xs mt-1">CloudWalker Elite V2</h3>
+<div class="flex items-center gap-1 mb-2">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(256)</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary">$149.00</span>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="product-card group bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A sleek matte black ceramic coffee dripper and matching carafe set on a light wood kitchen counter. Morning sun casting soft geometric shadows, high-quality architectural product shot, minimalist lifestyle vibes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZvp3aJ9XZh4e9-K4d7zqV0pynKinbVPFjHSAjMlC6LnKva-JkG4UsnAZ7mwhiBvfr6MjVpjYd8Q3MRtbvv6dfflduzAv5cTBYTHq91tRK2sqP5JyECfFafIZfsco78gtUBNKJmlkKrCe3g5n17vcVSqVDIwlA_-a733WII3pgkzFdJMUwwl9YfoILx-BJo5uK6IwcyOOUN6VAVDlpTAtaWw78HMy7FHSYY7vylyFhfxMRguCMqbKtzi3_rW_FZ1FZmWl4hElRxk0"/>
+<div class="product-action absolute bottom-4 left-0 right-0 px-4 translate-y-full opacity-0 transition-all duration-300">
+<button class="w-full bg-primary text-on-primary py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined !text-sm">shopping_bag</span> Add to Cart
+                                </button>
+</div>
+</div>
+<div class="p-md">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Home</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-xs mt-1">Obsidian Ceramic Brew Set</h3>
+<div class="flex items-center gap-1 mb-2">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 0.5;">star_half</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(82)</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary">$85.00</span>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="product-card group bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Modern noise-canceling over-ear headphones in a deep navy blue finish, displayed floating in a clean white studio space. Cinematic lighting, professional tech photography, minimalist commercial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeioIvEulHKCs1NgOhw90MZM1irVURjdxrqX6zT8cAzfSGhyMHvYjBh4Gut2xScGp8HrtpF4LNaFebPHzf1HMgurw33MzpFJ1nDlbf38_yv_fR4s--1_nZHE5D4ZRN3TlBBEQyJ_l0SFdqfyIOsvS-W1mRsJbw6MgvuK_yLFDA9ocHsbvLOUgR1bYjwOUl-j6FFYeeQHEkJoX4Ehb1SDBl2qF1ims0br3sBZ7C6aevxthaFkd-jTxt8jn4kWwC0XrUBeHuUHNP128"/>
+<div class="product-action absolute bottom-4 left-0 right-0 px-4 translate-y-full opacity-0 transition-all duration-300">
+<button class="w-full bg-primary text-on-primary py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined !text-sm">shopping_bag</span> Add to Cart
+                                </button>
+</div>
+</div>
+<div class="p-md">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Electronics</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-xs mt-1">SonicWave ANC Headphones</h3>
+<div class="flex items-center gap-1 mb-2">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined !text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(310)</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary">$299.00</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter Subscription -->
+<section class="py-2xl relative overflow-hidden bg-surface-container-highest">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+
+</div>
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-center">
+<div class="max-w-2xl mx-auto">
+<span class="material-symbols-outlined text-primary text-5xl mb-md">mail</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">Join the Modern Community</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl">Subscribe to receive updates, access to exclusive deals, and early access to new product launches.</p>
+<form class="flex flex-col md:flex-row gap-sm">
+<input class="flex-grow bg-surface border border-outline-variant px-lg py-md rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none font-body-md text-body-md" placeholder="Enter your email address" required="" type="email"/>
+<button class="bg-primary text-on-primary px-2xl py-md rounded-lg font-headline-md text-headline-md hover:bg-tertiary-container transition-all active:scale-95 shadow-md" type="submit">Subscribe Now</button>
+</form>
+<p class="mt-md font-label-md text-label-md text-outline">By subscribing, you agree to our Privacy Policy and Terms of Service.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-2xl px-margin-mobile md:px-margin-desktop bg-surface-container-highest dark:bg-surface-container-lowest border-t border-outline-variant">
+<div class="max-w-max-width mx-auto grid grid-cols-1 md:grid-cols-4 gap-xl">
+<!-- Brand Section -->
+<div class="col-span-1 md:col-span-1">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">ShopModern</span>
+<p class="mt-md font-body-sm text-body-sm text-on-surface-variant">Elevating everyday life through curated modern design and premium quality essentials since 2024.</p>
+<div class="flex gap-md mt-lg">
+<a class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all text-on-surface-variant" href="#">
+<span class="material-symbols-outlined !text-lg">public</span>
+</a>
+<a class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all text-on-surface-variant" href="#">
+<span class="material-symbols-outlined !text-lg">share</span>
+</a>
+<a class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all text-on-surface-variant" href="#">
+<span class="material-symbols-outlined !text-lg">alternate_email</span>
+</a>
+</div>
+</div>
+<!-- Links Column 1 -->
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-md">Shop</h4>
+<ul class="space-y-sm">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">New Arrivals</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Best Sellers</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Gift Cards</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Sale &amp; Clearance</a></li>
+</ul>
+</div>
+<!-- Links Column 2 -->
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-md">Support</h4>
+<ul class="space-y-sm">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Shipping Information</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Returns &amp; Exchanges</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Contact Us</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">FAQ</a></li>
+</ul>
+</div>
+<!-- Links Column 3 -->
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-md">Company</h4>
+<ul class="space-y-sm">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">About Us</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Privacy Policy</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Terms of Service</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Sustainability</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-max-width mx-auto mt-2xl pt-lg border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-md">
+<p class="font-body-sm text-body-sm text-outline">© 2024 ShopModern Inc. All rights reserved.</p>
+<div class="flex gap-lg">
+<img alt="Visa" class="h-6 opacity-60 grayscale hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgXEwc8UTaPw9XS3HMlVjZ8zN1ozEHfAfKiElHIttwlTlL7Mx2K16y_-lDD2lZNEDgDxQWRK_O6bfjCDKHx7EqNr2uR0JUF1Jj7eIsd6HqCcmxKlANuPFMBwHcm_qk95M0Kbi3m9gHMyDHUByjW3XDTNzOOykJ-BENiD9arXmag5zmMDoFfRh2Z1h4xF8ojT3fmhFI9GepoVuhEOqNr3Rlcs6U3hqHaRNqBQFA-7ZipUZdQuQ5bK2Um6nbdclAXQhNrF8XoaBzupY"/>
+<img alt="Mastercard" class="h-6 opacity-60 grayscale hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIUv20jOinLRXDyMoXT44_n7090dJzcc3Jg5flrbziFM9KAqhnZljDjzHjAAjRNuECuTHkmUsGn19JmLxyh6n8VLG7yzIUz7owChkQ4PTrnVhoGS45zPf4eqMN2iRuiCBaPvLXVlFjGzhQRdlAJVMWtVuOakvwmtzSptJVf8as6GcPvTzivG3D9ZGNY94BmYmbcelf1uQ5ir3v101L3Qj9PwX6vLeXZTNc9XBqJmGRJf3zv_S_gMsM67tUdEDjLkqTdIBys-xBIBs"/>
+<img alt="Paypal" class="h-6 opacity-60 grayscale hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTrVJyOhg-7_wmxIUJOXA07i_ktjR8VC4hYAz6xM-RPFHCfJXXPxbE-jOu0m3EZ1wVBjkD7EiiAJKAZ2ZCzijciRHhMtPFvw0-lcGW9jY0wL94RmhDS-sRCEKH98CaiuBCJeiGns8jTXIDLW5tQxvvLRJMp8Y1tuNONhLsu_c7ssZrvyJJnx4dgFfdejzT71ba4XpPBulzawiPLJS_iqwto4l62R-rTnrH8HacPH5jtxEv__Gi8NYAS_rc6cXlvqxi24p2BAl4DbU"/>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('button');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> Subscribing...';
+                btn.disabled = true;
+                setTimeout(() => {
+                    btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Subscribed!';
+                    btn.classList.replace('bg-primary', 'bg-emerald-600');
+                    form.reset();
+                }, 1500);
+            });
+        });
+
+        // Simple scroll Reveal effect
+        const reveal = () => {
+            const reveals = document.querySelectorAll('.bento-item, .product-card');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('opacity-100', 'translate-y-0');
+                    reveals[i].classList.remove('opacity-0', 'translate-y-10');
+                }
+            }
+        };
+
+        window.addEventListener('scroll', reveal);
+        // Initialize hidden states for animation
+        document.querySelectorAll('.bento-item, .product-card').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+        });
+        reveal(); // Initial check
+    </script>
+</body></html>
